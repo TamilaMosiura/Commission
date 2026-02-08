@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="author" content="Tamila Mosiura">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Comission App</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+  <div id="main"></div>
+
+  <script>
+    let username = prompt("Enter your name:");
+    
+    if (username === null || username.trim() === "") {
+      username = "Salesperson";
+    }
+    
+    let subtotalInCents = 0;
+    let input = "";
+    let isDone = false;
+    
+    // Post-test loop (do-while)
+    do {
+      input = prompt("Enter the dollar amount for your sales a single sale at a time. Enter Done when you are finished.");
+      
+      if (input.toLowerCase() === "done") {
+        isDone = true;
+      } else {
+        let amount = parseFloat(input);
+        if (isNaN(amount)){
+            alert("Number you input is not valid. Please enter a valid number or Done to finish.");
+        } else if (amount < 0) {
+            alert("Negative numbers are not allowed. Please enter a positive number or Done to finish.");
+        } else {
+          // Convert dollars to cents
+          subtotalInCents += amount * 100;
+        }
+      }
+    } while (isDone === false);
+    
+    // Determine commission rate based on subtotal
+    let subtotalInDollar = subtotalInCents / 100;
+    let commissionRate;
+    if (subtotalInDollar === 0) {
+      commissionRate = 0;
+    } else if (subtotalInDollar < 500) {
+      commissionRate = 5;
+    } else if (subtotalInDollar < 1000) {
+      commissionRate = 10;
+    } else {
+      commissionRate = 15;
+    }
+    
+    // Calculate commission and total earnings
+    let commission = (subtotalInCents * commissionRate) / 100 / 100; // Convert cents to dollars
+    let totalEarnings = subtotalInDollar + commission;
+    
+    // I found this way of displaying data is better that using 
+    document.getElementById('main').innerHTML = `
+      <div class="report-container">
+        <div class="report-header">
+          <h1>Weekly Commission Report</h1>
+        </div>
+        <div class="report-content">
+          <div class="report-line">
+            Hello <span class="highlight">${username}</span>, Here is your Weekly Commission Report.
+          </div>
+          <div class="report-line">
+            Your sales total is <span class="highlight">$${subtotalInDollar.toFixed(2)}</span>, so your commission rate is <span class="highlight">${commissionRate.toFixed(2)}%</span>
+          </div>
+          
+          <div class="report-line">
+            Your total commission is <span class="highlight">$${commission.toFixed(2)}</span>.
+          </div>
+          
+          <div class="report-line">
+            Your total earnings are <span class="highlight">$${totalEarnings.toFixed(2)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  </script>
+</body>
+</html>
